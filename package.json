@@ -1,0 +1,38 @@
+{
+  "name": "golf-community-platform",
+  "version": "1.0.0",
+  "description": "An enterprise application for golfers with matchmaking, event scheduling, and community features.",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "node dist/index.js",
+    "build": "tsc",
+    "dev": "nodemon src/index.ts",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@next-auth/oauth": "latest",
+    "@types/react": "^18.0.0",
+    "bcrypt": "^5.0.1",
+    "express": "^4.18.2",
+    "firebase-admin": "^11.0.1",
+    "jsonwebtoken": "^9.0.0",
+    "next": "13.4.0",
+    "pg": "^8.10.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "redux": "^4.1.2",
+    "redux-thunk": "^2.4.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.14",
+    "@types/jest": "^29.0.0",
+    "@types/node": "^18.0.0",
+    "@types/pg": "^8.6.6",
+    "@types/react-dom": "^18.0.0",
+    "jest": "^29.0.0",
+    "nodemon": "^2.0.20",
+    "typescript": "^5.0.0"
+  },
+  "author": "Enterprise Team",
+  "license": "MIT"
+}

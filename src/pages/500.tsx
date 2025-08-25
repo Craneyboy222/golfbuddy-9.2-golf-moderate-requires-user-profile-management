@@ -1,0 +1,13 @@
+import Link from 'next/link';
+
+export default function Custom500() {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center">
+      <h1 className="text-4xl font-bold">500 - Server-side Error</h1>
+      <p className="mt-4">Oops! Something went wrong on our end.</p>
+      <Link href="/">
+        <a className="mt-6 text-blue-500 hover:underline">Go back to Home</a>
+      </Link>
+    </div>
+  );
+}

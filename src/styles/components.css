@@ -1,0 +1,32 @@
+/* Component styles */
+.profile-card {
+  @apply bg-white shadow-md rounded-lg p-4 mb-4;
+}
+
+.matchmaking-result {
+  @apply flex items-center justify-between bg-green-100 p-3 rounded-lg;
+}
+
+.event-card {
+  @apply bg-white shadow-md rounded-lg p-4 hover:shadow-lg transition-shadow;
+}
+
+.forum-post {
+  @apply bg-gray-50 border-b border-gray-200 px-4 py-2;
+}
+
+.notification-item {
+  @apply flex items-center justify-between p-2 bg-yellow-100 rounded-md;
+}
+
+.loader {
+  @apply border-t-4 border-blue-500 rounded-full w-8 h-8 animate-spin;
+}
+
+.modal {
+  @apply fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center;
+}
+
+.modal-content {
+  @apply bg-white p-6 rounded-lg shadow-lg;
+}

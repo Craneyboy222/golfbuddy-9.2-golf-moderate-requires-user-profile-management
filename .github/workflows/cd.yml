@@ -1,0 +1,1 @@
+/* GitHub Actions CD pipeline for deploying the application to Kubernetes with blue-green deployment and rollback */

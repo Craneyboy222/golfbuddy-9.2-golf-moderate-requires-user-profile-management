@@ -1,0 +1,11 @@
+export type ModuleInfo = { name: string; description: string; createdAt: string; quality: 'enterprise' };
+export function ensure<T>(v: T | undefined | null, fb: T): T { return (v===undefined||v===null)?fb:v; }
+export const moduleInfo: ModuleInfo = {
+  name: "GolfBuddy\n9.2\ngolf\nModerate; requires user profile management and event scheduling features. Complexity\nSocial networking in sports\nProblem&#x2F;Gap\nDifficulty in finding compatible playing partners with similar skill levels and schedules.\nSolution\nA social networking app connecting golfers based on skill level, location, and availability.\nKey Features\n\nProfile creation with skill assessment\nMatchmaking for compatible playing partners\nEvent organization\nIntegration with calendar apps\nCommunity forums\nTarget Audience\nGolfers seeking to expand their social circle and find regular playing partners.\nMonetization\nFreemium model with premium features for event management and advanced matchmaking.\nMarket Size\nGrowing interest in social sports and networking applications.\nCompetitive Edge\nTailored matchmaking based on detailed user profiles and preferences.",
+  description: "Modern GolfBuddy\n9.2\ngolf\nModerate; requires user profile management and event scheduling features. Complexity\nSocial networking in sports\nProblem&#x2F;Gap\nDifficulty in finding compatible playing partners with similar skill levels and schedules.\nSolution\nA social networking app connecting golfers based on skill level, location, and availability.\nKey Features\n\nProfile creation with skill assessment\nMatchmaking for compatible playing partners\nEvent organization\nIntegration with calendar apps\nCommunity forums\nTarget Audience\nGolfers seeking to expand their social circle and find regular playing partners.\nMonetization\nFreemium model with premium features for event management and advanced matchmaking.\nMarket Size\nGrowing interest in social sports and networking applications.\nCompetitive Edge\nTailored matchmaking based on detailed user profiles and preferences. app with enterprise quality.",
+  createdAt: new Date().toISOString(),
+  quality: 'enterprise'
+};
+export function health(): { status: 'ok'; timestamp: string } {
+  return { status: 'ok', timestamp: new Date().toISOString() };
+}

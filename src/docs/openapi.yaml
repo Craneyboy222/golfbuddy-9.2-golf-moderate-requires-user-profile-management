@@ -1,0 +1,340 @@
+openapi: 3.0.0
+info:
+  title: Enterprise Golf App API
+  version: '1.0.0'
+  description: 'API documentation for the Enterprise Golf App'
+servers:
+  - url: 'https://api.golfapp.com'
+components:
+  securitySchemes:
+    OAuth2:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: 'https://auth.golfapp.com/oauth/authorize'
+          tokenUrl: 'https://auth.golfapp.com/oauth/token'
+          scopes:
+            read:profile: 'Read user profile'
+            write:profile: 'Modify user profile'
+            read:matches: 'Read matchmaking data'
+paths:
+  /api/register:
+    post:
+      summary: 'Register a new user'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+              required:
+                - name
+                - email
+                - password
+      responses:
+        '200':
+          description: 'User registered successfully'
+        '400':
+          description: 'Invalid input'
+  /api/login:
+    post:
+      summary: 'Login a user'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+              required:
+                - email
+                - password
+      responses:
+        '200':
+          description: 'Login successful'
+        '401':
+          description: 'Unauthorized'
+  /api/user/{id}:
+    get:
+      summary: 'Get user details by ID'
+      security:
+        - OAuth2:
+            - read:profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'User details retrieved successfully'
+        '404':
+          description: 'User not found'
+    put:
+      summary: 'Update user details by ID'
+      security:
+        - OAuth2:
+            - write:profile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                skill_level:
+                  type: string
+                location:
+                  type: string
+                profile_visibility:
+                  type: boolean
+      responses:
+        '200':
+          description: 'User details updated successfully'
+        '400':
+          description: 'Invalid input'
+        '404':
+          description: 'User not found'
+  /api/matchmaking:
+    get:
+      summary: 'Get matchmaking results'
+      security:
+        - OAuth2:
+            - read:matches
+      responses:
+        '200':
+          description: 'Matchmaking results fetched successfully'
+        '204':
+          description: 'No matches found'
+  /api/events:
+    post:
+      summary: 'Create a new event'
+      security:
+        - OAuth2:
+            - write:profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                organizer_id:
+                  type: integer
+                event_name:
+                  type: string
+                event_date:
+                  type: string
+                  format: date-time
+                location:
+                  type: string
+                description:
+                  type: string
+              required:
+                - organizer_id
+                - event_name
+                - event_date
+                - location
+      responses:
+        '201':
+          description: 'Event created successfully'
+        '400':
+          description: 'Invalid input'
+  /api/events/{id}:
+    get:
+      summary: 'Get event details by ID'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'Event details retrieved successfully'
+        '404':
+          description: 'Event not found'
+    put:
+      summary: 'Update event details by ID'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                event_name:
+                  type: string
+                event_date:
+                  type: string
+                  format: date-time
+                location:
+                  type: string
+                description:
+                  type: string
+      responses:
+        '200':
+          description: 'Event updated successfully'
+        '400':
+          description: 'Invalid input'
+        '404':
+          description: 'Event not found'
+    delete:
+      summary: 'Delete event by ID'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: 'Event deleted successfully'
+        '404':
+          description: 'Event not found'
+  /api/forums:
+    get:
+      summary: 'Get list of forum posts'
+      responses:
+        '200':
+          description: 'Forum posts retrieved successfully'
+    post:
+      summary: 'Create a forum post'
+      security:
+        - OAuth2:
+            - write:profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: integer
+                post_content:
+                  type: string
+              required:
+                - user_id
+                - post_content
+      responses:
+        '201':
+          description: 'Forum post created successfully'
+        '400':
+          description: 'Invalid input'
+  /api/forums/{id}:
+    get:
+      summary: 'Get forum post by ID'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'Forum post retrieved successfully'
+        '404':
+          description: 'Forum post not found'
+    put:
+      summary: 'Update forum post by ID'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                post_content:
+                  type: string
+      responses:
+        '200':
+          description: 'Forum post updated successfully'
+        '400':
+          description: 'Invalid input'
+        '404':
+          description: 'Forum post not found'
+    delete:
+      summary: 'Delete forum post by ID'
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: 'Forum post deleted successfully'
+        '404':
+          description: 'Forum post not found'
+  /api/calendar/integrate:
+    post:
+      summary: 'Integrate calendar'
+      security:
+        - OAuth2:
+            - write:profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                calendar_type:
+                  type: string
+                  enum: [Google, Outlook]
+                integration_token:
+                  type: string
+              required:
+                - calendar_type
+                - integration_token
+      responses:
+        '200':
+          description: 'Calendar integrated successfully'
+        '400':
+          description: 'Invalid input'
+  /api/calendar/events:
+    get:
+      summary: 'Get calendar events'
+      security:
+        - OAuth2:
+            - read:matches
+      responses:
+        '200':
+          description: 'Calendar events retrieved successfully'
+        '204':
+          description: 'No events found'

@@ -1,0 +1,1 @@
+(function() { 'use strict'; console.log('Application started.'); window.addEventListener('load', function() { document.querySelector('.button').addEventListener('click', function() { alert('Button clicked!'); }); }); })();

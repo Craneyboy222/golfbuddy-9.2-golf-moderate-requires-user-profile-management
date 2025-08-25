@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "providers": ["OpenAI", "Azure AI"],
+  "features": {
+    "mlMatchmaking": true,
+    "eventRecommendations": true
+  },
+  "security": {
+    "dataAnonymization": true
+  }
+}

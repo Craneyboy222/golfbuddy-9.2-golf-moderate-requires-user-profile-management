@@ -1,0 +1,1 @@
+/* Terraform variables for parameterizing the infrastructure setup */

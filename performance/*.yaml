@@ -1,0 +1,37 @@
+load_balancer:
+  provider: AWS
+  type: application
+  auto_scaling:
+    min_instances: 2
+    max_instances: 10
+    target_cpu_utilization: 70
+
+cdn:
+  provider: AWS CloudFront
+  cache_behavior:
+    default:
+      min_ttl: 0
+      max_ttl: 86400
+      default_ttl: 3600
+
+monitoring:
+  provider: AWS CloudWatch
+  metrics:
+    - CPUUtilization
+    - NetworkIn
+    - NetworkOut
+    - Latency
+    - RequestCount
+
+performance_testing:
+  tool: Apache JMeter
+  scenarios:
+    - name: UserProfileCreation
+      requests_per_second: 100
+    - name: Matchmaking
+      requests_per_second: 50
+    - name: EventOrganization
+      requests_per_second: 30
+  thresholds:
+    response_time_ms: 200
+    error_rate: 1

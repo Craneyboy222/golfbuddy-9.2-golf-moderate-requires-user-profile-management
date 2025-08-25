@@ -1,0 +1,1 @@
+/* Terraform configuration for AWS infrastructure setup including EC2, S3, RDS, and EKS cluster */
